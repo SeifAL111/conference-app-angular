@@ -1,4 +1,4 @@
-<div class="container my-4">
+<div class="container my-4" id="conference-list">
   <h2>{{ title }}</h2>
 
   <form class="my-3">
@@ -25,10 +25,11 @@
         <th>Available places</th>
         <th>Organizers</th>
         <th>Participate</th>
+        <th>Détails</th>
       </tr>
     </thead>
     <tbody>
-      @for (conference of listConferences; track conference.id) {
+      @for (conference of listConferences(); track conference.id) {
         @if (!searchTitle || conference.title.toLowerCase().includes(searchTitle.toLowerCase())) {
           <tr>
             <td>{{ conference.id }}</td>
@@ -48,12 +49,21 @@
             </td>
             <td>
               <button
+                type="button"
                 class="btn btn-sm btn-success"
                 [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
                 (click)="participate(conference)"
               >
                 participate
               </button>
+            </td>
+            <td>
+              <a
+                class="btn btn-sm btn-primary"
+                [routerLink]="['/conferences', conference.id]"
+              >
+                Détails
+              </a>
             </td>
           </tr>
         }

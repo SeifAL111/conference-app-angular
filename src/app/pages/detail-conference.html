@@ -1,0 +1,25 @@
+@if (conference(); as conf) {
+  <div class="container my-4">
+    <h2>{{ conf.title }}</h2>
+    <p>{{ conf.description }}</p>
+    <p><strong>Date :</strong> {{ conf.date }}</p>
+    <p><strong>Adresse :</strong> {{ conf.address }}</p>
+    <p>
+      <strong>Participants :</strong>
+      {{ conf.nbr_Participation }} / {{ conf.nbr_Max }}
+    </p>
+
+    @if (conf.nbr_Participation < conf.nbr_Max) {
+      <button type="button" class="btn btn-success me-2" (click)="onParticipate()">
+        Participate
+      </button>
+    }
+
+    <a routerLink="/home" class="btn btn-secondary">Retour</a>
+  </div>
+} @else {
+  <div class="container my-4">
+    <p>Conférence introuvable.</p>
+    <a routerLink="/home" class="btn btn-secondary">Retour à l'accueil</a>
+  </div>
+}
